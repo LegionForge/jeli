@@ -18,6 +18,9 @@
 | 2026-12-23 | Split authority: the vault owns documents, Jeli owns memories and evidence (section 6) | Exploring | Before vault sync is built. Conflicts with the "vault as source of truth" rule in `CLAUDE.md` |
 | 2026-12-23 | Obsidian is enough today; expect to outgrow it as contributors multiply (section 6) | Decided for now | Any trigger in section 7 fires |
 | 2026-12-23 | Graph, vector and binary stores may be needed (section 7) | Exploring | Per-store triggers in section 7 |
+| 2026-12-23 | Jeli's scope is the user's knowledge and their agents' knowledge (section 9) | Decided for now | A kind of knowledge fits neither Jeli nor the vault |
+| 2026-12-23 | Environmental, sensor and real-time activity data go in a separate data store, not Jeli (section 9) | Decided for now | The sensor pilot shows the split does not work |
+| 2026-12-23 | Whether R&D needs a third kind of store (section 9). Proposal: an isolated lab, not a new store type | Exploring | An experiment cannot run on isolated copies of the existing stores |
 | 2026-12-23 | OKF is an import/export format, not the native format (section 5) | Exploring | OKF reaches 1.0, or a tool in use requires it |
 
 ## 2. Pick a store by behavior
@@ -196,3 +199,34 @@ Proposed rules:
   note leaves the old version current, and frontmatter is discarded.
 - `scripts/import_markdown.py`: defaults to trust 0.9 for a whole folder and
   bypasses the 0.6 agent ceiling.
+
+## 9. Scope: Jeli, observations, and R&D
+
+| | Jeli | Observation store | R&D lab |
+|---|---|---|---|
+| Holds | What the user and their agents know | What was measured or happened | What is being tested |
+| Examples | Preferences, decisions, conclusions, evidence links | Environmental, sensor and activity data | Experiment runs, test copies, planted attacks |
+| Lifetime | Long; amended, not erased | Post once; raw data may expire | Disposable, except the record |
+| Status | Exists | To be built | Proposed |
+
+**The bridge from observations to Jeli.** Readings do not enter Jeli one by one.
+A conclusion does, with a link to the dataset, time range, query and batch hash
+behind it. A conclusion an agent draws from sensor data is agent-inferred, and
+does not gain trust because the sensor is accurate. Evidence that a conclusion
+links to is exempt from raw-data expiry.
+
+**R&D (proposal).** R&D differs in lifecycle, not in data shape, so it needs
+isolation rather than a new kind of database: separate instances of the same
+stores, with separate credentials and keys.
+
+- Experiments read frozen, versioned copies, never live data.
+- Nothing in the lab is written straight to production. A finding is
+  re-captured as new knowledge with its own provenance.
+- Runs, media and test copies are disposable. The experiment record is kept:
+  question, code version, dataset version, settings, result and decision,
+  **including failures**.
+- Poisoning tests follow the stricter, still-proposed
+  [quarantine-lab contract](quarantine-lab-contract.md).
+
+A dedicated experiment tracker becomes worthwhile when there are too many runs
+to compare by hand.
