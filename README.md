@@ -304,7 +304,7 @@ Deployed in production on local hardware since v0.1.0-alpha (2026-07-02).
 
 ```bash
 pip install -e ".[dev]"
-pytest                       # 482 unit tests, no services required
+pytest                       # 639 unit tests, no services required (live-DB tests auto-skip)
 alembic upgrade head         # requires PostgreSQL
 
 export SCOPED_MCP_API_KEY=...        # generate: python -c 'import secrets; print(secrets.token_urlsafe(32))'
